@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Indigift Client Portal — Figma Artboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+  /* ============================================================
+     Indigift · Client Portal — static artboard for Figma import
+     Fixed 1440 px width · no JavaScript · semantic layer names
+     ============================================================ */
+  :root{
+    --primary:#C72C65; --primary-dark:#8B1F47; --primary-08:rgba(199,44,101,.08); --primary-12:rgba(199,44,101,.12);
+    --success:#22C55E; --success-dark:#118D57; --success-12:rgba(34,197,94,.12);
+    --error:#FF5630; --error-dark:#B71D18; --error-12:rgba(255,86,48,.12);
+    --warning:#FFAB00; --warning-dark:#B76E00; --warning-16:rgba(255,171,0,.16);
+    --info:#00B8D9; --info-dark:#006C9C; --info-12:rgba(0,184,217,.12);
+    --text-primary:#1C252E; --text-secondary:#637381; --text-disabled:#919EAB;
+    --page-bg:#F4F6F8; --card:#FFFFFF;
+    --line:rgba(145,158,171,.20); --line-soft:rgba(145,158,171,.12); --line-input:rgba(145,158,171,.32);
+    --grey-bg:rgba(145,158,171,.12);
+    --shadow-card:0 0 2px rgba(145,158,171,.2), 0 12px 24px -4px rgba(145,158,171,.12);
+    --radius-card:16px; --radius-md:12px; --radius-sm:8px;
+    --font-display:'Barlow',sans-serif; --font-body:'Public Sans',sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:#E4E7EB; font-family:var(--font-body); color:var(--text-primary);
+    -webkit-font-smoothing:antialiased; display:flex; justify-content:center; padding:40px;}
+  svg{display:block;}
+
+  /* ---- Root artboard ---------------------------------------- */
+  .artboard{width:1440px; background:var(--page-bg); position:relative; overflow:hidden;}
+
+  /* ---- Header ----------------------------------------------- */
+  .header{height:72px; background:#FFFFFF; border-bottom:1px solid var(--line-soft);
+    display:flex; align-items:center; justify-content:space-between; padding:0 40px;}
+  .brand{display:flex; align-items:center; gap:16px;}
+  .brand-logo{height:30px; width:auto;}
+  .brand-divider{width:1px; height:26px; background:var(--line);}
+  .brand-portal{font-size:15px; font-weight:600; color:var(--text-secondary);}
+  .header-right{display:flex; align-items:center; gap:24px;}
+  .switch-btn{display:flex; align-items:center; gap:8px; height:40px; padding:0 18px;
+    border:1px solid var(--primary); border-radius:var(--radius-sm);
+    color:var(--primary); font-weight:700; font-size:14px;}
+  .switch-btn svg{width:18px; height:18px;}
+  .user-block{display:flex; align-items:center; gap:14px;}
+  .user-meta{text-align:right; display:flex; flex-direction:column; gap:2px;}
+  .user-name{font-size:14px; font-weight:700; color:var(--text-primary);}
+  .user-role{font-size:12px; color:var(--text-secondary);}
+  .avatar{width:40px; height:40px; border-radius:50%; background:var(--primary-12);
+    display:flex; align-items:center; justify-content:center; position:relative;
+    font-weight:700; font-size:14px; color:var(--primary);}
+  .avatar-dot{position:absolute; right:1px; bottom:1px; width:10px; height:10px;
+    border-radius:50%; background:var(--success); border:2px solid #fff;}
+
+  /* ---- Page ------------------------------------------------- */
+  .page{padding:40px;}
+
+  /* ---- Page head -------------------------------------------- */
+  .page-head{display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:28px;}
+  .eyebrow{font-size:12px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase;
+    color:var(--primary); margin-bottom:10px;}
+  .page-title{font-family:var(--font-display); font-size:34px; font-weight:700;
+    letter-spacing:-.01em; color:var(--text-primary); line-height:1.1; white-space:nowrap;}
+  .page-sub{font-size:14px; color:var(--text-secondary); margin-top:8px;}
+  .live-status{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-secondary);}
+  .live-dot{width:8px; height:8px; border-radius:50%; background:var(--success);}
+  .live-label{font-weight:700; color:var(--success-dark);}
+  .live-sep{opacity:.45;}
+
+  /* ---- KPI grid --------------------------------------------- */
+  .kpi-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+  .kpi{background:var(--card); border-radius:var(--radius-card); box-shadow:var(--shadow-card);
+    padding:24px; display:flex; flex-direction:column; gap:18px;}
+  .kpi-top{display:flex; align-items:flex-start; justify-content:space-between;}
+  .kpi-label{font-size:14px; font-weight:600; color:var(--text-secondary);}
+  .kpi-chip{width:48px; height:48px; border-radius:var(--radius-md);
+    display:flex; align-items:center; justify-content:center;}
+  .kpi-chip svg{width:26px; height:26px;}
+  .kpi-chip--primary{background:var(--primary-12); color:var(--primary);}
+  .kpi-chip--success{background:var(--success-12); color:var(--success-dark);}
+  .kpi-chip--error{background:var(--error-12); color:var(--error-dark);}
+  .kpi-chip--info{background:var(--info-12); color:var(--info-dark);}
+  .kpi-value{font-family:var(--font-display); font-size:38px; font-weight:700; line-height:1; color:var(--text-primary);}
+  .kpi-foot{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-secondary);}
+  .delta{display:inline-flex; align-items:center; gap:2px; padding:2px 8px; border-radius:6px; font-size:12px; font-weight:700;}
+  .delta--up{color:var(--success-dark); background:var(--success-12);}
+  .delta--down{color:var(--error-dark); background:var(--error-12);}
+  .kpi-subnote{font-size:13px; color:var(--text-secondary); font-weight:500;}
+
+  /* ---- Filters ---------------------------------------------- */
+  .filters{background:var(--card); border-radius:var(--radius-card); box-shadow:var(--shadow-card);
+    padding:24px; margin-top:24px;}
+  .filters-head{display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:22px;}
+  .filters-title{font-size:18px; font-weight:700; color:var(--text-primary);}
+  .filters-sub{font-size:13px; color:var(--text-secondary); margin-top:4px;}
+  .btn-export{display:flex; align-items:center; gap:8px; height:40px; padding:0 18px; border-radius:var(--radius-sm);
+    background:var(--primary); color:#fff; font-size:14px; font-weight:700;}
+  .btn-export svg{width:18px; height:18px;}
+  .filters-row{display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr 1fr 1fr; gap:16px;}
+  .field{display:flex; flex-direction:column; gap:8px;}
+  .field-label{font-size:12px; font-weight:600; color:var(--text-secondary);}
+  .control{height:44px; border:1px solid var(--line-input); border-radius:var(--radius-sm);
+    display:flex; align-items:center; gap:8px; padding:0 12px; font-size:14px; color:var(--text-primary); background:#fff;}
+  .control svg{width:18px; height:18px; color:var(--text-disabled); flex:none;}
+  .control .control-text{flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .control .control-text.placeholder{color:var(--text-disabled);}
+  .filters-foot{display:flex; align-items:center; justify-content:space-between; margin-top:20px;}
+  .presets{display:flex; gap:8px;}
+  .preset{height:34px; padding:0 16px; border-radius:var(--radius-sm); font-size:13px; font-weight:600;
+    display:flex; align-items:center; color:var(--text-secondary); background:var(--grey-bg); white-space:nowrap;}
+  .preset--active{background:var(--primary); color:#fff;}
+  .filters-actions{display:flex; align-items:center; gap:16px;}
+  .result-count{font-size:13px; color:var(--text-secondary);}
+  .result-count b{color:var(--text-primary);}
+  .btn-reset{display:flex; align-items:center; gap:6px; height:38px; padding:0 14px; font-size:13px; font-weight:600;
+    color:var(--text-secondary);}
+  .btn-reset svg{width:16px; height:16px;}
+
+  /* ---- Split: funnel + conversion --------------------------- */
+  .split{display:grid; grid-template-columns:1.55fr 1fr; gap:24px; margin-top:24px;}
+  .card{background:var(--card); border-radius:var(--radius-card); box-shadow:var(--shadow-card); padding:24px;}
+  .card-head{margin-bottom:24px;}
+  .card-title{font-size:18px; font-weight:700; color:var(--text-primary);}
+  .card-sub{font-size:13px; color:var(--text-secondary); margin-top:4px;}
+
+  .funnel{display:flex; flex-direction:column; gap:24px;}
+  .funnel-step{display:grid; grid-template-columns:44px 1fr; gap:16px; align-items:center;}
+  .funnel-icon{width:44px; height:44px; border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center;
+    background:var(--primary-08); color:var(--primary);}
+  .funnel-icon svg{width:24px; height:24px;}
+  .funnel-body{display:flex; flex-direction:column; gap:8px;}
+  .funnel-line{display:flex; align-items:baseline; justify-content:space-between; gap:16px;}
+  .funnel-name{font-size:14px; font-weight:600; color:var(--text-primary);}
+  .funnel-name span{font-weight:400; color:var(--text-secondary);}
+  .funnel-val{font-family:var(--font-display); font-size:22px; font-weight:700; color:var(--text-primary);}
+  .funnel-track{height:10px; border-radius:6px; background:var(--grey-bg); overflow:hidden;}
+  .funnel-fill{height:100%; border-radius:6px; background:var(--primary);}
+  .funnel-note{font-size:12px; color:var(--text-secondary);}
+
+  .conv-rate{display:flex; flex-direction:column; align-items:center; text-align:center; gap:0; padding:4px 0 22px;}
+  .conv-donut{width:148px; height:148px; border-radius:50%;
+    background:conic-gradient(var(--primary) 0 4%, var(--grey-bg) 4% 100%);
+    display:flex; align-items:center; justify-content:center; position:relative;}
+  .conv-donut::after{content:""; position:absolute; width:108px; height:108px; border-radius:50%; background:var(--card);}
+  .conv-donut-num{position:relative; font-family:var(--font-display); font-size:36px; font-weight:700; color:var(--primary);}
+  .conv-rate-label{font-size:14px; font-weight:600; color:var(--text-primary); margin-top:16px; white-space:nowrap;}
+  .conv-rate-desc{font-size:13px; color:var(--text-secondary); max-width:250px; line-height:1.5; margin-top:6px;}
+  .conv-stats{display:flex; flex-direction:column; border-top:1px solid var(--line-soft);}
+  .conv-stat{display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--line-soft);}
+  .conv-stat:last-child{border-bottom:none;}
+  .conv-stat-label{font-size:14px; color:var(--text-secondary);}
+  .conv-stat-val{font-size:15px; font-weight:700; color:var(--text-primary);}
+
+  /* ---- Transactions ----------------------------------------- */
+  .txn-card{background:var(--card); border-radius:var(--radius-card); box-shadow:var(--shadow-card); margin-top:24px; overflow:hidden;}
+  .txn-head{display:flex; align-items:flex-start; justify-content:space-between; padding:24px;}
+  .txn-head-left{display:flex; flex-direction:column; gap:4px;}
+  .txn-hint{display:flex; align-items:center; gap:6px; font-size:13px; color:var(--text-secondary);}
+  .txn-hint svg{width:16px; height:16px; color:var(--text-disabled);}
+  table.txn{width:100%; border-collapse:collapse;}
+  table.txn thead th{text-align:left; font-size:13px; font-weight:600; color:var(--text-secondary);
+    background:var(--page-bg); padding:14px 16px; white-space:nowrap;}
+  table.txn thead th.col-amount{text-align:right;}
+  table.txn thead th:first-child{padding-left:24px;}
+  table.txn thead th:last-child{padding-right:24px;}
+  table.txn tbody td{padding:16px; border-bottom:1px solid var(--line-soft); font-size:14px; color:var(--text-primary); vertical-align:middle;}
+  table.txn tbody td:first-child{padding-left:24px;}
+  table.txn tbody td:last-child{padding-right:24px;}
+  table.txn tbody tr:last-child td{border-bottom:none;}
+  .cell-date{display:flex; flex-direction:column; gap:2px;}
+  .cell-date b{font-weight:600; color:var(--text-primary);}
+  .cell-date span{font-size:12px; color:var(--text-secondary);}
+  .cell-order{font-weight:700; color:var(--text-primary);}
+  .cell-msisdn{color:var(--text-secondary); font-variant-numeric:tabular-nums;}
+  .cell-product{display:flex; align-items:center; gap:12px;}
+  .cell-product-icon{width:36px; height:36px; border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center;
+    background:var(--primary-08); color:var(--primary); flex:none;}
+  .cell-product-icon svg{width:20px; height:20px;}
+  .cell-product-name{font-weight:600; color:var(--text-primary);}
+  .cell-product-cat{font-size:12px; color:var(--text-secondary); margin-top:2px;}
+  .cell-amount{text-align:right; font-weight:600; font-variant-numeric:tabular-nums;}
+  .status{display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:6px; font-size:12px; font-weight:700;}
+  .status svg{width:14px; height:14px;}
+  .status--success{color:var(--success-dark); background:var(--success-12);}
+  .status--failed{color:var(--error-dark); background:var(--error-12);}
+  .status--pending{color:var(--warning-dark); background:var(--warning-16);}
+  .txn-foot{display:flex; align-items:center; justify-content:space-between; padding:18px 24px; border-top:1px solid var(--line-soft);}
+  .txn-foot-info{font-size:13px; color:var(--text-secondary);}
+  .pager{display:flex; align-items:center; gap:6px;}
+  .pager-btn{width:34px; height:34px; border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--line-input); color:var(--text-secondary);}
+  .pager-btn svg{width:18px; height:18px;}
+  .pager-page{width:34px; height:34px; border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:600; color:var(--text-secondary);}
+  .pager-page--active{background:var(--primary); color:#fff;}
+</style>
+</head>
+<body>
+<div class="artboard">
+
+  <!-- ================= Header ================= -->
+  <header class="header">
+    <div class="brand">
+      <img class="brand-logo" src="logo-indigift.svg" alt="indigift">
+      <div class="brand-divider"></div>
+      <div class="brand-portal">Client Portal</div>
+    </div>
+    <div class="header-right">
+      <div class="switch-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l4 4-4 4"></path><path d="M20 7H8a4 4 0 0 0-4 4"></path><path d="M8 21l-4-4 4-4"></path><path d="M4 17h12a4 4 0 0 0 4-4"></path></svg>
+        Switch to Internal view
+      </div>
+      <div class="user-block">
+        <div class="user-meta">
+          <div class="user-name">Telkomsel Admin</div>
+          <div class="user-role">Client · Read only</div>
+        </div>
+        <div class="avatar">TA<span class="avatar-dot"></span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= Page ================= -->
+  <main class="page">
+
+    <!-- Page head -->
+    <div class="page-head">
+      <div class="page-head-left">
+        <div class="eyebrow">Overview</div>
+        <h1 class="page-title">Redemption monitoring</h1>
+        <div class="page-sub">Telkomsel loyalty program · 11 May 2026 – 10 Jun 2026</div>
+      </div>
+      <div class="live-status">
+        <span class="live-dot"></span>
+        <span class="live-label">Live data</span>
+        <span class="live-sep">·</span>
+        <span class="live-time">updated just now</span>
+      </div>
+    </div>
+
+    <!-- KPI grid -->
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-top">
+          <div class="kpi-label">Total redemptions</div>
+          <div class="kpi-chip kpi-chip--primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"></path><path d="M10 5v14" stroke-dasharray="2 2.5"></path></svg>
+          </div>
+        </div>
+        <div class="kpi-value">222</div>
+        <div class="kpi-foot"><span class="delta delta--up">+8.2%</span><span class="kpi-subnote">vs last 30 days</span></div>
+      </div>
+
+      <div class="kpi">
+        <div class="kpi-top">
+          <div class="kpi-label">Successful</div>
+          <div class="kpi-chip kpi-chip--success">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5 5-5"></path></svg>
+          </div>
+        </div>
+        <div class="kpi-value">157</div>
+        <div class="kpi-foot"><span class="kpi-subnote">70.7% success rate</span><span class="delta delta--up">+6.1%</span></div>
+      </div>
+
+      <div class="kpi">
+        <div class="kpi-top">
+          <div class="kpi-label">Failed</div>
+          <div class="kpi-chip kpi-chip--error">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9 9l6 6"></path><path d="M15 9l-6 6"></path></svg>
+          </div>
+        </div>
+        <div class="kpi-value">13</div>
+        <div class="kpi-foot"><span class="kpi-subnote">5.9% of volume</span><span class="delta delta--down">-1.4%</span></div>
+      </div>
+
+      <div class="kpi">
+        <div class="kpi-top">
+          <div class="kpi-label">Total redeemed value</div>
+          <div class="kpi-chip kpi-chip--info">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"></rect><path d="M3 10h18"></path><circle cx="16.5" cy="14.5" r="1.4"></circle></svg>
+          </div>
+        </div>
+        <div class="kpi-value">Rp 9.78M</div>
+        <div class="kpi-foot"><span class="kpi-subnote">Rp 9,775,000</span><span class="delta delta--up">+11.7%</span></div>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters">
+      <div class="filters-head">
+        <div class="filters-head-left">
+          <div class="filters-title">Filters</div>
+          <div class="filters-sub">Refine the redemption activity below</div>
+        </div>
+        <div class="btn-export">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M8 11l4 4 4-4"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+          Export CSV
+        </div>
+      </div>
+      <div class="filters-row">
+        <div class="field">
+          <div class="field-label">MSISDN</div>
+          <div class="control">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+            <span class="control-text placeholder">Search number…</span>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">Category</div>
+          <div class="control">
+            <span class="control-text">All categories</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">Merchant</div>
+          <div class="control">
+            <span class="control-text">All merchants</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">Status</div>
+          <div class="control">
+            <span class="control-text">All statuses</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">Start date</div>
+          <div class="control">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2.5"></rect><path d="M4 9h16M9 3v4M15 3v4"></path></svg>
+            <span class="control-text">11 May 2026</span>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">End date</div>
+          <div class="control">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2.5"></rect><path d="M4 9h16M9 3v4M15 3v4"></path></svg>
+            <span class="control-text">10 Jun 2026</span>
+          </div>
+        </div>
+      </div>
+      <div class="filters-foot">
+        <div class="presets">
+          <div class="preset preset--active">All time</div>
+          <div class="preset">Today</div>
+          <div class="preset">7 days</div>
+          <div class="preset">30 days</div>
+        </div>
+        <div class="filters-actions">
+          <div class="result-count">Showing <b>222</b> of 222 redemptions</div>
+          <div class="btn-reset">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"></path><path d="M4 10a8 8 0 1 1 1.5 6"></path></svg>
+            Reset
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split: Funnel + Conversion -->
+    <section class="split">
+      <div class="card funnel-card">
+        <div class="card-head">
+          <div class="card-title">Funnel conversion</div>
+          <div class="card-sub">From eligibility to first redemption</div>
+        </div>
+        <div class="funnel">
+          <div class="funnel-step">
+            <div class="funnel-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 20a6 6 0 0 1 12 0"></path><circle cx="17.5" cy="9" r="2.4"></circle><path d="M16 14.5a5 5 0 0 1 5 5"></path></svg>
+            </div>
+            <div class="funnel-body">
+              <div class="funnel-line">
+                <div class="funnel-name">Whitelisted users <span>· Eligible to participate</span></div>
+                <div class="funnel-val">1,000</div>
+              </div>
+              <div class="funnel-track"><div class="funnel-fill" style="width:100%;"></div></div>
+            </div>
+          </div>
+
+          <div class="funnel-step">
+            <div class="funnel-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"></path><path d="M10 12H3"></path><path d="M7 9l-4 3 4 3"></path></svg>
+            </div>
+            <div class="funnel-body">
+              <div class="funnel-line">
+                <div class="funnel-name">Logged-in users <span>· Successfully signed in</span></div>
+                <div class="funnel-val">650</div>
+              </div>
+              <div class="funnel-track"><div class="funnel-fill" style="width:65%;"></div></div>
+              <div class="funnel-note">65.0% continue from previous step</div>
+            </div>
+          </div>
+
+          <div class="funnel-step">
+            <div class="funnel-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"></rect><path d="M3 12h18"></path><path d="M12 8V5a2 2 0 0 0-4 0c0 2 4 3 4 3z"></path><path d="M12 8V5a2 2 0 0 1 4 0c0 2-4 3-4 3z"></path></svg>
+            </div>
+            <div class="funnel-body">
+              <div class="funnel-line">
+                <div class="funnel-name">Redeemed users <span>· Completed a redemption</span></div>
+                <div class="funnel-val">40</div>
+              </div>
+              <div class="funnel-track"><div class="funnel-fill" style="width:4%;"></div></div>
+              <div class="funnel-note">6.2% continue from previous step</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card conv-card">
+        <div class="card-head">
+          <div class="card-title">Conversion summary</div>
+          <div class="card-sub">Adoption at a glance</div>
+        </div>
+        <div class="conv-rate">
+          <div class="conv-donut"><span class="conv-donut-num">4%</span></div>
+          <div class="conv-rate-label">Overall redemption rate</div>
+          <div class="conv-rate-desc">Of 1,000 whitelisted users, 40 have redeemed a reward.</div>
+        </div>
+        <div class="conv-stats">
+          <div class="conv-stat"><span class="conv-stat-label">Whitelisted users</span><span class="conv-stat-val">1,000</span></div>
+          <div class="conv-stat"><span class="conv-stat-label">Logged-in users</span><span class="conv-stat-val">650</span></div>
+          <div class="conv-stat"><span class="conv-stat-label">Redeemed users</span><span class="conv-stat-val">40</span></div>
+          <div class="conv-stat"><span class="conv-stat-label">Login rate</span><span class="conv-stat-val">65%</span></div>
+          <div class="conv-stat"><span class="conv-stat-label">Redemption rate from login</span><span class="conv-stat-val">6.2%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transactions -->
+    <section class="txn-card">
+      <div class="txn-head">
+        <div class="txn-head-left">
+          <div class="card-title">Redemption transactions</div>
+          <div class="card-sub">Latest redemption activity for the selected period</div>
+        </div>
+        <div class="txn-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 16v-5"></path><path d="M12 8h.01"></path></svg>
+          Click a column header to sort
+        </div>
+      </div>
+      <table class="txn">
+        <thead>
+          <tr>
+            <th class="col-date">Redeemed at</th>
+            <th class="col-order">Order ID</th>
+            <th class="col-msisdn">MSISDN</th>
+            <th class="col-product">Product</th>
+            <th class="col-merchant">Merchant</th>
+            <th class="col-amount">Amount</th>
+            <th class="col-status">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="cell-date"><b>10 Jun 2026</b><span>17:25</span></div></td>
+            <td class="cell-order">IGX-260090</td>
+            <td class="cell-msisdn">+62 812-3891-1061</td>
+            <td>
+              <div class="cell-product">
+                <div class="cell-product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="4"></rect><path d="M7 11v3M5.5 12.5h3"></path><circle cx="16" cy="11.5" r=".6" fill="currentColor"></circle><circle cx="18" cy="13.5" r=".6" fill="currentColor"></circle></svg></div>
+                <div><div class="cell-product-name">Mobile Legends 86 Diamonds</div><div class="cell-product-cat">Game Voucher</div></div>
+              </div>
+            </td>
+            <td>Moonton</td>
+            <td class="cell-amount">Rp 25,000</td>
+            <td><span class="status status--pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l2.5 2.5"></path></svg>Pending</span></td>
+          </tr>
+          <tr>
+            <td><div class="cell-date"><b>10 Jun 2026</b><span>17:21</span></div></td>
+            <td class="cell-order">IGX-260018</td>
+            <td class="cell-msisdn">+62 811-9498-3681</td>
+            <td>
+              <div class="cell-product">
+                <div class="cell-product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"></rect><path d="M3 10h18"></path><circle cx="16.5" cy="14.5" r="1.4"></circle></svg></div>
+                <div><div class="cell-product-name">OVO Top Up</div><div class="cell-product-cat">E-Wallet</div></div>
+              </div>
+            </td>
+            <td>OVO</td>
+            <td class="cell-amount">Rp 50,000</td>
+            <td><span class="status status--failed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9 9l6 6M15 9l-6 6"></path></svg>Failed</span></td>
+          </tr>
+          <tr>
+            <td><div class="cell-date"><b>10 Jun 2026</b><span>16:51</span></div></td>
+            <td class="cell-order">IGX-260083</td>
+            <td class="cell-msisdn">+62 821-4628-1784</td>
+            <td>
+              <div class="cell-product">
+                <div class="cell-product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a8 8 0 0 1 16 0"></path><path d="M7 14a5 5 0 0 1 10 0"></path><circle cx="12" cy="14" r="1.6" fill="currentColor"></circle></svg></div>
+                <div><div class="cell-product-name">Telkomsel Data 10GB</div><div class="cell-product-cat">Data Package</div></div>
+              </div>
+            </td>
+            <td>Telkomsel</td>
+            <td class="cell-amount">Rp 95,000</td>
+            <td><span class="status status--failed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9 9l6 6M15 9l-6 6"></path></svg>Failed</span></td>
+          </tr>
+          <tr>
+            <td><div class="cell-date"><b>10 Jun 2026</b><span>15:19</span></div></td>
+            <td class="cell-order">IGX-260044</td>
+            <td class="cell-msisdn">+62 822-1787-2104</td>
+            <td>
+              <div class="cell-product">
+                <div class="cell-product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="4"></rect><path d="M7 11v3M5.5 12.5h3"></path><circle cx="16" cy="11.5" r=".6" fill="currentColor"></circle><circle cx="18" cy="13.5" r=".6" fill="currentColor"></circle></svg></div>
+                <div><div class="cell-product-name">Mobile Legends 172 Diamonds</div><div class="cell-product-cat">Game Voucher</div></div>
+              </div>
+            </td>
+            <td>Moonton</td>
+            <td class="cell-amount">Rp 49,000</td>
+            <td><span class="status status--success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5 5-5"></path></svg>Success</span></td>
+          </tr>
+          <tr>
+            <td><div class="cell-date"><b>10 Jun 2026</b><span>06:49</span></div></td>
+            <td class="cell-order">IGX-260074</td>
+            <td class="cell-msisdn">+62 853-8550-1615</td>
+            <td>
+              <div class="cell-product">
+                <div class="cell-product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"></rect><path d="M3 10h18"></path><circle cx="16.5" cy="14.5" r="1.4"></circle></svg></div>
+                <div><div class="cell-product-name">DANA Top Up</div><div class="cell-product-cat">E-Wallet</div></div>
+              </div>
+            </td>
+            <td>DANA</td>
+            <td class="cell-amount">Rp 25,000</td>
+            <td><span class="status status--success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5 5-5"></path></svg>Success</span></td>
+          </tr>
+          <tr>
+            <td><div class="cell-date"><b>10 Jun 2026</b><span>06:43</span></div></td>
+            <td class="cell-order">IGX-260082</td>
+            <td class="cell-msisdn">+62 853-7431-7405</td>
+            <td>
+              <div class="cell-product">
+                <div class="cell-product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a8 8 0 0 1 16 0"></path><path d="M7 14a5 5 0 0 1 10 0"></path><circle cx="12" cy="14" r="1.6" fill="currentColor"></circle></svg></div>
+                <div><div class="cell-product-name">Telkomsel Data 10GB</div><div class="cell-product-cat">Data Package</div></div>
+              </div>
+            </td>
+            <td>Telkomsel</td>
+            <td class="cell-amount">Rp 95,000</td>
+            <td><span class="status status--success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5 5-5"></path></svg>Success</span></td>
+          </tr>
+          <tr>
+            <td><div class="cell-date"><b>10 Jun 2026</b><span>04:01</span></div></td>
+            <td class="cell-order">IGX-260069</td>
+            <td class="cell-msisdn">+62 811-7785-2092</td>
+            <td>
+              <div class="cell-product">
+                <div class="cell-product-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"></rect><path d="M3 12h18"></path><path d="M12 8V5a2 2 0 0 0-4 0c0 2 4 3 4 3z"></path><path d="M12 8V5a2 2 0 0 1 4 0c0 2-4 3-4 3z"></path></svg></div>
+                <div><div class="cell-product-name">Google Play Gift Card 100K</div><div class="cell-product-cat">Gift Card</div></div>
+              </div>
+            </td>
+            <td>Google Play</td>
+            <td class="cell-amount">Rp 100,000</td>
+            <td><span class="status status--failed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9 9l6 6M15 9l-6 6"></path></svg>Failed</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="txn-foot">
+        <div class="txn-foot-info">Showing 1–7 of 222 redemptions</div>
+        <div class="pager">
+          <div class="pager-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></div>
+          <div class="pager-page pager-page--active">1</div>
+          <div class="pager-page">2</div>
+          <div class="pager-page">3</div>
+          <div class="pager-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+/* ───────────────────────────────────────────────────────────────────────────
+ * Indico "Engage" — Elevation / shadow tokens
+ * A neutral z-scale tinted with grey-500, plus a dedicated card shadow,
+ * dropdown shadow, and colored shadows for emphasis (CTAs, status cards).
+ * ───────────────────────────────────────────────────────────────────────── */
+:root {
+  /* Neutral elevation scale */
+  --shadow-z1:  0 1px 2px 0 var(--grey-500-16);
+  --shadow-z4:  0 4px 8px 0 var(--grey-500-16);
+  --shadow-z8:  0 8px 16px 0 var(--grey-500-16);
+  --shadow-z12: 0 12px 24px -4px var(--grey-500-16);
+  --shadow-z16: 0 16px 32px -4px var(--grey-500-16);
+  --shadow-z20: 0 20px 40px -4px var(--grey-500-16);
+  --shadow-z24: 0 24px 48px 0 var(--grey-500-16);
+
+  /* Component shadows */
+  --shadow-card: 0 0 2px 0 var(--grey-500-20), 0 12px 24px -4px var(--grey-500-12);
+  --shadow-dialog: -40px 40px 80px -8px var(--grey-500-24);
+  --shadow-dropdown: 0 0 2px 0 var(--grey-500-24), -20px 20px 40px -4px var(--grey-500-24);
+
+  /* Colored shadows — use sparingly for primary CTAs & accent cards */
+  --shadow-primary:   0 8px 16px 0 var(--primary-24);
+  --shadow-secondary: 0 8px 16px 0 rgba(var(--secondary-main-rgb), 0.24);
+  --shadow-info:      0 8px 16px 0 rgba(var(--info-main-rgb), 0.24);
+  --shadow-success:   0 8px 16px 0 rgba(var(--success-main-rgb), 0.24);
+  --shadow-warning:   0 8px 16px 0 rgba(var(--warning-main-rgb), 0.24);
+  --shadow-error:     0 8px 16px 0 rgba(var(--error-main-rgb), 0.24);
+
+  /* Motion — Minimal uses short, eased transitions, no bounces */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1); /* @kind other */
+  --ease-out: cubic-bezier(0, 0, 0.2, 1); /* @kind other */
+  --dur-short: 160ms; /* @kind other */
+  --dur-medium: 240ms; /* @kind other */
+}

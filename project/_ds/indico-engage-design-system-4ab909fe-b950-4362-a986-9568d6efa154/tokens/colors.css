@@ -1,0 +1,133 @@
+/* ───────────────────────────────────────────────────────────────────────────
+ * Indico "Engage" — Color tokens
+ * Built on the Minimal palette structure, re-themed with Indico's raspberry
+ * primary (#C72C65). Every ramp has lighter / light / main / dark / darker
+ * plus matching transparent channels for tints and shadows.
+ * ───────────────────────────────────────────────────────────────────────── */
+:root {
+  /* ── Primary — Indico raspberry ──────────────────────────────────────── */
+  --primary-lighter: #F4D5E0;
+  --primary-light:   #E486AC;
+  --primary-main:    #C72C65;
+  --primary-dark:    #8B1F47;
+  --primary-darker:  #501228;
+  --primary-contrast: #FFFFFF;
+  --primary-main-rgb: 199, 44, 101; /* @kind other */
+
+  /* ── Secondary — violet ──────────────────────────────────────────────── */
+  --secondary-lighter: #EFD6FF;
+  --secondary-light:   #C684FF;
+  --secondary-main:    #8E33FF;
+  --secondary-dark:    #5119B7;
+  --secondary-darker:  #27097A;
+  --secondary-contrast: #FFFFFF;
+  --secondary-main-rgb: 142, 51, 255; /* @kind other */
+
+  /* ── Info — cyan ─────────────────────────────────────────────────────── */
+  --info-lighter: #CAFDF5;
+  --info-light:   #61F3F3;
+  --info-main:    #00B8D9;
+  --info-dark:    #006C9C;
+  --info-darker:  #003768;
+  --info-contrast: #FFFFFF;
+  --info-main-rgb: 0, 184, 217; /* @kind other */
+
+  /* ── Success — green ─────────────────────────────────────────────────── */
+  --success-lighter: #D3FCD2;
+  --success-light:   #77ED8B;
+  --success-main:    #22C55E;
+  --success-dark:    #118D57;
+  --success-darker:  #065E49;
+  --success-contrast: #FFFFFF;
+  --success-main-rgb: 34, 197, 94; /* @kind other */
+
+  /* ── Warning — amber ─────────────────────────────────────────────────── */
+  --warning-lighter: #FFF5CC;
+  --warning-light:   #FFD666;
+  --warning-main:    #FFAB00;
+  --warning-dark:    #B76E00;
+  --warning-darker:  #7A4100;
+  --warning-contrast: #1C252E;
+  --warning-main-rgb: 255, 171, 0; /* @kind other */
+
+  /* ── Error — vermilion ───────────────────────────────────────────────── */
+  --error-lighter: #FFE9D5;
+  --error-light:   #FFAC82;
+  --error-main:    #FF5630;
+  --error-dark:    #B71D18;
+  --error-darker:  #7A0916;
+  --error-contrast: #FFFFFF;
+  --error-main-rgb: 255, 86, 48; /* @kind other */
+
+  /* ── Grey ramp ───────────────────────────────────────────────────────── */
+  --grey-50:  #FCFDFD;
+  --grey-100: #F9FAFB;
+  --grey-200: #F4F6F8;
+  --grey-300: #DFE3E8;
+  --grey-400: #C4CDD5;
+  --grey-500: #919EAB;
+  --grey-600: #637381;
+  --grey-700: #454F5B;
+  --grey-800: #1C252E;
+  --grey-900: #141A21;
+  --grey-500-rgb: 145, 158, 171; /* @kind other */
+
+  /* Grey transparencies — the workhorse of borders, dividers & shadows */
+  --grey-500-8:  rgba(145, 158, 171, 0.08);
+  --grey-500-12: rgba(145, 158, 171, 0.12);
+  --grey-500-16: rgba(145, 158, 171, 0.16);
+  --grey-500-20: rgba(145, 158, 171, 0.20);
+  --grey-500-24: rgba(145, 158, 171, 0.24);
+  --grey-500-32: rgba(145, 158, 171, 0.32);
+  --grey-500-48: rgba(145, 158, 171, 0.48);
+
+  /* Primary tints (transparent channels of the raspberry main) */
+  --primary-8:  rgba(199, 44, 101, 0.08);
+  --primary-12: rgba(199, 44, 101, 0.12);
+  --primary-16: rgba(199, 44, 101, 0.16);
+  --primary-24: rgba(199, 44, 101, 0.24);
+  --primary-32: rgba(199, 44, 101, 0.32);
+  --primary-48: rgba(199, 44, 101, 0.48);
+
+  /* ── Common ──────────────────────────────────────────────────────────── */
+  --common-white: #FFFFFF;
+  --common-black: #000000;
+  --common-white-rgb: 255, 255, 255; /* @kind other */
+  --common-black-rgb: 0, 0, 0; /* @kind other */
+
+  /* ───────────────────────────────────────────────────────────────────────
+   * Semantic aliases — reach for THESE in product code, not the raw ramps.
+   * ───────────────────────────────────────────────────────────────────── */
+
+  /* Text */
+  --text-primary:   var(--grey-800);
+  --text-secondary: var(--grey-600);
+  --text-disabled:  var(--grey-500);
+  --text-on-primary: var(--primary-contrast);
+
+  /* Backgrounds & surfaces */
+  --background-default: #FFFFFF;
+  --background-paper:   #FFFFFF;
+  --background-neutral: var(--grey-200);
+
+  --surface-card:    #FFFFFF;
+  --surface-sunken:  var(--grey-100);
+  --surface-hover:   var(--grey-500-8);
+  --surface-selected: var(--primary-8);
+
+  /* Borders & dividers */
+  --border-subtle:  var(--grey-500-20);
+  --border-default: var(--grey-500-32);
+  --divider:        var(--grey-500-20);
+
+  /* Action states */
+  --action-hover:    var(--grey-500-8);
+  --action-selected: var(--grey-500-16);
+  --action-focus:    var(--grey-500-24);
+  --action-disabled: var(--grey-500-48);
+  --action-disabled-bg: var(--grey-500-24);
+
+  /* Inverse / dark surface (welcome banners, hero blocks, tooltips) */
+  --surface-inverse: var(--grey-800);
+  --text-inverse:    #FFFFFF;
+}

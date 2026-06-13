@@ -1,0 +1,50 @@
+/* ───────────────────────────────────────────────────────────────────────────
+ * Indico "Engage" — Typography tokens
+ * UI / body            → Public Sans
+ * Display (Hero, H1)   → Barlow
+ * Scale, weights and line-heights mirror the source design exactly.
+ * ───────────────────────────────────────────────────────────────────────── */
+:root {
+  /* Families */
+  --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Barlow', 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Weights */
+  --fw-regular: 400; /* @kind font */
+  --fw-medium: 500; /* @kind font */
+  --fw-semibold: 600; /* @kind font */
+  --fw-bold: 700; /* @kind font */
+  --fw-extrabold: 800; /* @kind font */
+
+  /* ── Type scale (size / line-height) ─────────────────────────────────── */
+  --fs-hero: 72px;      --lh-hero: 90px;       /* Barlow 700 */
+  --fs-h1: 64px;        --lh-h1: 80px;         /* Barlow 700 */
+  --fs-h2: 48px;        --lh-h2: 64px;         /* Public Sans 700 */
+  --fs-h3: 32px;        --lh-h3: 48px;         /* Public Sans 700 */
+  --fs-h4: 24px;        --lh-h4: 36px;         /* Public Sans 700 */
+  --fs-h5: 20px;        --lh-h5: 30px;         /* Public Sans 700 */
+  --fs-h6: 18px;        --lh-h6: 28px;         /* Public Sans 700 */
+  --fs-subtitle1: 16px; --lh-subtitle1: 24px;  /* Public Sans 600 */
+  --fs-subtitle2: 14px; --lh-subtitle2: 22px;  /* Public Sans 600 */
+  --fs-body1: 16px;     --lh-body1: 24px;      /* Public Sans 400 */
+  --fs-body2: 14px;     --lh-body2: 22px;      /* Public Sans 400 */
+  --fs-caption: 12px;   --lh-caption: 18px;    /* Public Sans 400 */
+  --fs-overline: 12px;  --lh-overline: 18px;   /* Public Sans 700, uppercase */
+  --fs-button: 14px;    --lh-button: 24px;     /* Public Sans 700 */
+}
+
+/* ── Optional utility classes — handy in static specimens & docs ───────── */
+.t-hero { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-hero); line-height: var(--lh-hero); color: var(--text-primary); }
+.t-h1 { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-h1); line-height: var(--lh-h1); color: var(--text-primary); }
+.t-h2 { font-family: var(--font-body); font-weight: var(--fw-bold); font-size: var(--fs-h2); line-height: var(--lh-h2); color: var(--text-primary); }
+.t-h3 { font-family: var(--font-body); font-weight: var(--fw-bold); font-size: var(--fs-h3); line-height: var(--lh-h3); color: var(--text-primary); }
+.t-h4 { font-family: var(--font-body); font-weight: var(--fw-bold); font-size: var(--fs-h4); line-height: var(--lh-h4); color: var(--text-primary); }
+.t-h5 { font-family: var(--font-body); font-weight: var(--fw-bold); font-size: var(--fs-h5); line-height: var(--lh-h5); color: var(--text-primary); }
+.t-h6 { font-family: var(--font-body); font-weight: var(--fw-bold); font-size: var(--fs-h6); line-height: var(--lh-h6); color: var(--text-primary); }
+.t-subtitle1 { font-family: var(--font-body); font-weight: var(--fw-semibold); font-size: var(--fs-subtitle1); line-height: var(--lh-subtitle1); }
+.t-subtitle2 { font-family: var(--font-body); font-weight: var(--fw-semibold); font-size: var(--fs-subtitle2); line-height: var(--lh-subtitle2); }
+.t-body1 { font-family: var(--font-body); font-weight: var(--fw-regular); font-size: var(--fs-body1); line-height: var(--lh-body1); }
+.t-body2 { font-family: var(--font-body); font-weight: var(--fw-regular); font-size: var(--fs-body2); line-height: var(--lh-body2); }
+.t-caption { font-family: var(--font-body); font-weight: var(--fw-regular); font-size: var(--fs-caption); line-height: var(--lh-caption); }
+.t-overline { font-family: var(--font-body); font-weight: var(--fw-bold); font-size: var(--fs-overline); line-height: var(--lh-overline); text-transform: uppercase; letter-spacing: 1px; }
+.t-button { font-family: var(--font-body); font-weight: var(--fw-bold); font-size: var(--fs-button); line-height: var(--lh-button); text-transform: none; }

@@ -1,0 +1,46 @@
+/* ───────────────────────────────────────────────────────────────────────────
+ * Indico "Engage" — Spacing, radii & layout tokens
+ * Spacing follows an 8px base grid (the Minimal foundation).
+ * ───────────────────────────────────────────────────────────────────────── */
+:root {
+  /* Base unit */
+  --space-unit: 8px;
+
+  /* Spacing scale */
+  --space-0: 0px;
+  --space-0-5: 4px;
+  --space-1: 8px;
+  --space-1-5: 12px;
+  --space-2: 16px;
+  --space-2-5: 20px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+
+  /* Corner radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;    /* buttons, inputs, chips */
+  --radius-md: 12px;   /* small cards, menus */
+  --radius-lg: 16px;   /* cards, dialogs, sheets */
+  --radius-xl: 24px;   /* large feature blocks */
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* Component sizing */
+  --control-height-sm: 30px;
+  --control-height-md: 36px;
+  --control-height-lg: 48px;
+
+  /* App layout */
+  --nav-width: 280px;
+  --nav-width-mini: 88px;
+  --header-height: 72px;
+  --header-height-offset: 80px;
+  --content-max: 1200px;
+
+  /* Focus ring */
+  --focus-ring: 0 0 0 3px var(--primary-24);
+}

@@ -1,0 +1,31 @@
+/* ───────────────────────────────────────────────────────────────────────────
+ * Indico "Engage" — Base element defaults
+ * A light, opinionated reset so specimens & kits render consistently.
+ * ───────────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body2);
+  line-height: var(--lh-body2);
+  font-weight: var(--fw-regular);
+  color: var(--text-primary);
+  background-color: var(--background-default);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--primary-24); }
+
+a { color: var(--primary-main); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Thin, unobtrusive scrollbars in line with the Minimal aesthetic */
+* { scrollbar-width: thin; scrollbar-color: var(--grey-500-48) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: var(--grey-500-48); border-radius: var(--radius-pill); }
+*::-webkit-scrollbar-track { background: transparent; }
